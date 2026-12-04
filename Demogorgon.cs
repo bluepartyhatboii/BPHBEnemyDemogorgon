@@ -4,6 +4,7 @@ using HarmonyLib;
 using BPHBEnemyLoader;
 using BPHBEnemyLoader.EnemyData;
 using BPHBEnemyLoader.Builders;
+using System.Numerics;
 
 namespace BPHBEnemyDemigorgon
 {
@@ -54,7 +55,17 @@ namespace BPHBEnemyDemigorgon
                                    .SetPrefabName("assets/demogorgon.prefab")
                                    .Create(log);
 
-            
+            List<UnityEngine.Vector3> patrolPoints = new List<UnityEngine.Vector3>();
+            patrolPoints.Add(new UnityEngine.Vector3(-4.65f, 0f, 17.17f));
+            patrolPoints.Add(new UnityEngine.Vector3(-3.65f, 0f, 17.17f));
+
+            EnemyOverworld overworld = new EnemyOverworldBuilder()
+                                        .SetSceneName("PoliceBasement")
+                                        .SetRotation(UnityEngine.Quaternion.Euler(0f, 90f, 0f))
+                                        .SetPosition(new UnityEngine.Vector3(-4.65f, 0f, 17.17f))
+                                        .SetIdleAnimName("idle")
+                                        .SetPatrolPositions(patrolPoints)
+                                        .Create();
 
             Enemy demogorgon = new EnemyBuilder()
                                .SetLevel(1)
