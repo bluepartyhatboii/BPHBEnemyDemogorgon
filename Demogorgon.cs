@@ -56,15 +56,22 @@ namespace BPHBEnemyDemigorgon
                                    .Create(log);
 
             List<UnityEngine.Vector3> patrolPoints = new List<UnityEngine.Vector3>();
-            patrolPoints.Add(new UnityEngine.Vector3(-4.65f, 0f, 17.17f));
-            patrolPoints.Add(new UnityEngine.Vector3(-3.65f, 0f, 17.17f));
+            patrolPoints.Add(new UnityEngine.Vector3(-40.50f, 1.53f, 91.37f));
+            patrolPoints.Add(new UnityEngine.Vector3(-33.60f, 1.49f, 87.87f));
+            patrolPoints.Add(new UnityEngine.Vector3(-43.43f, 1.34f, 84.34f));
+
 
             EnemyOverworld overworld = new EnemyOverworldBuilder()
-                                        .SetSceneName("PoliceBasement")
+                                        .SetSceneName("Woods")
                                         .SetRotation(UnityEngine.Quaternion.Euler(0f, 90f, 0f))
-                                        .SetPosition(new UnityEngine.Vector3(-4.65f, 0f, 17.17f))
+                                        .SetPosition(new UnityEngine.Vector3(-40.50f, 1.53f, 91.37f))
                                         .SetIdleAnimName("idle")
                                         .SetPatrolPositions(patrolPoints)
+                                        .SetAttackAnimName("idle")
+                                        .SetawareSoundName("aware")
+                                        .SetfootstepSoundName("footstep")
+                                        .SetLeapOnPunch(true)
+                                        .SetPunchSoundName("punch")
                                         .Create();
 
             Enemy demogorgon = new EnemyBuilder()
@@ -72,6 +79,7 @@ namespace BPHBEnemyDemigorgon
                                .Sethealth(100)
                                .SetCum(cum)
                                .SetPrefab(prefab)
+                               .SetOverworld(overworld)
                                .Create();
 
             EnemyLoaderAPI.LoadEnemy(demogorgon);
