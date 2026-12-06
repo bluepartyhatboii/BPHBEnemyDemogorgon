@@ -37,6 +37,7 @@ namespace BPHBEnemyDemigorgon
             }catch(Exception e)
             {
                 Log.LogInfo(e.Message);
+                Log.LogInfo(e.StackTrace);
             }
 
             Log.LogInfo($"{PluginName} initialized!");
@@ -53,7 +54,11 @@ namespace BPHBEnemyDemigorgon
             }
             EnemyPrefab prefab = new EnemyPrefab(bundle, "assets/demo1.prefab");
             EnemyOverworld overworld = GetOverworldConfig(bundle);
-            EnemyBattle battle = new EnemyBattle(new EnemyAttackSequences(GetAttackSequencesConfig()), "Run");
+
+            RuntimeAnimatorController luciAnimator = bundle.LoadAsset<RuntimeAnimatorController>("LuciBattleAnim");
+
+
+            EnemyBattle battle = new EnemyBattle(new EnemyAttackSequences(GetAttackSequencesConfig()), "Run", luciAnimator);
 
             Enemy demogorgon = new Enemy(1, 100, prefab, overworld, battle);
 
